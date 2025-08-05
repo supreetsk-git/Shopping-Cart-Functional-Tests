@@ -1,0 +1,25 @@
+def test_add_and_remove_item(browser):
+    browser.get("https://example.com/cart")
+    cart = CartPage(browser)
+
+    cart.add_item_to_cart()
+    assert "1 item(s)" in browser.page_source
+
+    cart.remove_item_from_cart()
+    assert "0 item(s)" in browser.page_source
+
+def test_total_price(browser):
+    browser.get("https://example.com/cart")
+    cart = CartPage(browser)
+
+    cart.add_item_to_cart()
+    total = cart.get_total_price()
+    assert total == "$29.99"
+
+def test_checkout_flow(browser):
+    browser.get("https://example.com/cart")
+    cart = CartPage(browser)
+
+    cart.add_item_to_cart()
+    cart.proceed_to_checkout()
+    assert "Checkout Page" in browser.title
